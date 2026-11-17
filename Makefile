@@ -1,6 +1,6 @@
 NAME    = libft.a
 CC      = cc
-CFLAGS  = -Wall -Wextra -Werror
+CFLAGS  = -Wall -Wextra -Werror -g3
 SRCS    = 	ft_isalpha.c \
 			ft_isdigit.c \
 			ft_isalnum.c \
@@ -26,7 +26,8 @@ SRCS    = 	ft_isalpha.c \
 			ft_strdup.c \
 			ft_substr.c \
 			ft_strjoin.c \
-			ft_strtrim.c
+			ft_strtrim.c \
+			ft_split.c
 
 OBJS    = $(SRCS:.c=.o)
 

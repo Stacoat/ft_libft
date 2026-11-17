@@ -6,7 +6,7 @@
 /*   By: emmrober <emmrober@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/15 18:50:12 by emmrober          #+#    #+#             */
-/*   Updated: 2026/11/16 14:38:25 by emmrober         ###   ########.fr       */
+/*   Updated: 2026/11/17 14:37:10 by emmrober         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,17 +35,17 @@ char	*ft_strtrim(const char *s1, const char *set)
 
 	i = 0;
 	start = 0;
-	end = ft_strlen(s1) - 1;
+	end = ft_strlen(s1);
 	while (ft_ischarset((char *)set, s1[start]))
 		start++;
-	while (ft_ischarset((char *)set, s1[end]) && start < end)
+	while (start < end && ft_ischarset((char *)set, s1[end - 1]))
 		end--;
 	strim = malloc(
-			sizeof(char) * (ft_strlen(s1) - start - (ft_strlen(s1) - end) + 1)
+			sizeof(char) * (end - start + 1)
 			);
 	if (strim == NULL)
 		return (NULL);
-	while (start <= end)
+	while (start < end)
 		strim[i++] = s1[start++];
 	strim[i] = '\0';
 	return (strim);

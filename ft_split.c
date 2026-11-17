@@ -6,16 +6,13 @@
 /*   By: emmrober <emmrober@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/16 16:17:38 by emmrober          #+#    #+#             */
-/*   Updated: 2026/11/16 19:10:00 by emmrober         ###   ########.fr       */
+/*   Updated: 2026/11/17 15:03:19 by emmrober         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 
-#include <stdlib.h>
-#include <stdio.h>
-
-int	ft_countstrs(const char *str, char c)
+static int	ft_countstrs(const char *str, char c)
 {
 	int	i;
 	int	count;
@@ -24,25 +21,16 @@ int	ft_countstrs(const char *str, char c)
 	count = 0;
 	while (str[i])
 	{
-		/*if (i > 0 && str[i] == c && str[i - 1] != c)
+		if (i > 0 && str[i] == c && str[i - 1] != c)
 			count++;
 		if (str[i + 1] == '\0' && str[i] != c)
 			count++;
-		i++;*/
-		while (str[i] == c && str[i])
-			i++;
-		if (str[i] != c)
-		{
-			count++;
-			while (str[i] != c && str[i])
-				i++;
-		}
+		i++;
 	}
-	printf("strs: %i\n", count);
 	return (count);
 }
 
-int	ft_countwords(const char *str, char c, int	i)
+static int	ft_countwords(const char *str, char c, int	i)
 {
 	int		count;
 
@@ -52,22 +40,39 @@ int	ft_countwords(const char *str, char c, int	i)
 		i++;
 		count++;
 	}
-	printf("word: %i\n", count);
 	return (count);
 }
 
-void	ft_fillstr(char *dest,const char *src, char c, int *i)
+static char	*ft_fillstr(const char *src, char c, int *i)
 {
 	int		j;
-
+	char	*str;
+	int		index;
+	
 	j = 0;
+	index = *i;
+	str = malloc(sizeof(char) * (ft_countwords(src, c, index) + 1));
+	if (str == NULL)
+		return (NULL);
 	while (src[*i] != c && src[*i])
 	{
-		dest[j] = src[*i];
+		str[j] = src[*i];
 		*i += 1;
 		j++;
 	}
-	dest[j] = '\0';
+	str[j] = '\0';
+	return (str);
+}
+
+static void	*free_array(char **array, int y)
+{
+	while (y >= 0)
+	{
+		free(array[y]);
+		y--;
+	}
+	free(array);
+	return (NULL);
 }
 
 char	**ft_split(const char *s, char c)
@@ -76,6 +81,8 @@ char	**ft_split(const char *s, char c)
 	int		y;
 	int		i;
 	
+	if (!s)
+		return (NULL);
 	array = malloc(sizeof (char *) * (ft_countstrs(s, c) + 1));
 	if (array == NULL)
 		return (NULL);
@@ -85,28 +92,14 @@ char	**ft_split(const char *s, char c)
 	{
 		while (s[i] == c && s[i])
 			i++;
-		array[y] = malloc(sizeof(char) * (ft_countwords(s, c, i) + 1));
-		if (array[y] == NULL)
-			return (NULL);
-		ft_fillstr(array[y], s, c, &i);
+		if (s[i] == '\0')
+			break ;
+		array[y] = ft_fillstr(s, c, &i);
+		if (array[y++] == NULL)
+			return (free_array(array, --y));
 		while (s[i] == c && s[i])
 			i++;
-		y++;
 	}
-	array[y] = malloc(sizeof (char) * 1);
+	array[y] = NULL;
 	return (array);
-}
-
-int	main(void)
-{
-	char	**ar;
-	
-	ar = ft_split("youhou ofofo fofof ofof", ' ');
-	int		y = 0;
-	while (ar[y] != NULL)
-	{
-			printf(":%s:\n", ar[y]);
-			y++;
-	}
-	return (0);
 }
