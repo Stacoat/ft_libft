@@ -6,13 +6,13 @@
 /*   By: emmrober <emmrober@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/15 18:50:12 by emmrober          #+#    #+#             */
-/*   Updated: 2026/11/17 14:37:10 by emmrober         ###   ########.fr       */
+/*   Updated: 2026/11/17 15:15:51 by emmrober         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 
-int	ft_ischarset(char *set, char c)
+static int	ft_ischarset(char *set, char c)
 {
 	int	i;
 
@@ -50,11 +50,3 @@ char	*ft_strtrim(const char *s1, const char *set)
 	strim[i] = '\0';
 	return (strim);
 }
-// #include <stdlib.h>
-// int	main(void)
-// {
-// 	char	*s0 = "Hello World   ";
-// 	char	*s1 = " ";
-// 	__builtin_printf("%s; %s\n", s0, s1);
-// 	__builtin_printf("%s", ft_strtrim(s0, s1));
-// }

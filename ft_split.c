@@ -6,7 +6,7 @@
 /*   By: emmrober <emmrober@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/16 16:17:38 by emmrober          #+#    #+#             */
-/*   Updated: 2026/11/17 15:03:19 by emmrober         ###   ########.fr       */
+/*   Updated: 2026/11/17 15:16:51 by emmrober         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,7 @@ static int	ft_countstrs(const char *str, char c)
 {
 	int	i;
 	int	count;
-	
+
 	i = 0;
 	count = 0;
 	while (str[i])
@@ -30,7 +30,7 @@ static int	ft_countstrs(const char *str, char c)
 	return (count);
 }
 
-static int	ft_countwords(const char *str, char c, int	i)
+static int	ft_countwords(const char *str, char c, int i)
 {
 	int		count;
 
@@ -48,7 +48,7 @@ static char	*ft_fillstr(const char *src, char c, int *i)
 	int		j;
 	char	*str;
 	int		index;
-	
+
 	j = 0;
 	index = *i;
 	str = malloc(sizeof(char) * (ft_countwords(src, c, index) + 1));
@@ -80,7 +80,7 @@ char	**ft_split(const char *s, char c)
 	char	**array;
 	int		y;
 	int		i;
-	
+
 	if (!s)
 		return (NULL);
 	array = malloc(sizeof (char *) * (ft_countstrs(s, c) + 1));
