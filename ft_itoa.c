@@ -6,7 +6,7 @@
 /*   By: emmrober <emmrober@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/17 15:07:58 by emmrober          #+#    #+#             */
-/*   Updated: 2026/11/18 14:33:58 by emmrober         ###   ########.fr       */
+/*   Updated: 2026/11/18 18:02:28 by emmrober         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,7 @@
 static int	lint(long int n)
 {
 	int	count;
-	
+
 	count = 0;
 	if (n == 0)
 		return (1);
@@ -30,7 +30,6 @@ static int	lint(long int n)
 		n = n / 10;
 		count++;
 	}
-	//printf("len int : %i\n", count);
 	return (count);
 }
 
@@ -52,7 +51,7 @@ static void	ft_strrev(char *str)
 	}
 }
 
-int	verif_nbr(char *str, long int *nbr, int *i)
+static int	verif_nbr(char *str, long int *nbr, int *i)
 {
 	if (*nbr == 0)
 	{
@@ -69,12 +68,12 @@ int	verif_nbr(char *str, long int *nbr, int *i)
 
 char	*ft_itoa(int n)
 {
-	char	*str;
-	char	c;
-	int		i;
+	char		*str;
+	char		c;
+	int			i;
 	long int	nbr;
-	int		signe;
-	
+	int			signe;
+
 	i = 0;
 	nbr = n;
 	signe = 1;
