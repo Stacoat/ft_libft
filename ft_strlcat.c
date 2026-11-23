@@ -6,7 +6,7 @@
 /*   By: emmrober <emmrober@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/10 17:40:41 by emmrober          #+#    #+#             */
-/*   Updated: 2026/11/15 18:23:12 by emmrober         ###   ########.fr       */
+/*   Updated: 2026/11/23 18:59:43 by emmrober         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,12 +18,14 @@ size_t	ft_strlcat(char *dest, const char *src, size_t size)
 	size_t	lend;
 
 	i = 0;
-	lend = ft_strlen(dest);
+	lend = 0;
 	if (size == 0)
 		return (ft_strlen(src));
-	else if (size <= lend)
+	while (lend < size && dest[lend])
+		lend++;
+	if (lend == size)
 		return (size + ft_strlen(src));
-	while ((lend + i) < size - 1 && src[i] != '\0')
+	while (src[i] != '\0' && (lend + i) < size - 1)
 	{
 		dest[lend + i] = src[i];
 		i++;

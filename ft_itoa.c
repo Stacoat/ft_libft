@@ -6,12 +6,11 @@
 /*   By: emmrober <emmrober@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/17 15:07:58 by emmrober          #+#    #+#             */
-/*   Updated: 2026/11/18 18:02:28 by emmrober         ###   ########.fr       */
+/*   Updated: 2026/11/23 19:33:14 by emmrober         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
-#include <stdio.h>
 
 static int	lint(long int n)
 {

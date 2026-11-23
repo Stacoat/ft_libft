@@ -6,7 +6,7 @@
 /*   By: emmrober <emmrober@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/12 15:34:28 by emmrober          #+#    #+#             */
-/*   Updated: 2026/11/17 18:13:06 by emmrober         ###   ########.fr       */
+/*   Updated: 2026/11/23 19:29:08 by emmrober         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,10 +20,10 @@ char	*ft_strnstr(const char *big, const char *little, size_t len)
 	b = 0;
 	if (little[0] == '\0')
 		return ((char *)big);
-	while (big[b] != '\0' && b < len)
+	while (b < len && big[b] != '\0')
 	{
 		l = 0;
-		while (big[b + l] == little[l] && (b + l) < len && big[b + l] != '\0')
+		while (b + l < len && big[b + l] == little[l] && big[b + l] != '\0')
 			l++;
 		if (little[l] == '\0')
 			return ((char *)&big[b]);

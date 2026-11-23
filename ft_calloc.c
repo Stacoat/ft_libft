@@ -6,7 +6,7 @@
 /*   By: emmrober <emmrober@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/12 18:46:11 by emmrober          #+#    #+#             */
-/*   Updated: 2026/11/15 18:09:31 by emmrober         ###   ########.fr       */
+/*   Updated: 2026/11/23 19:42:47 by emmrober         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,9 +16,7 @@ void	*ft_calloc(size_t nmemb, size_t size)
 {
 	size_t	nbyte;
 	int		*ptr;
-	size_t	i;
 
-	i = 0;
 	if (nmemb <= 0 || size <= 0)
 		return (malloc(1));
 	nbyte = nmemb * size;
