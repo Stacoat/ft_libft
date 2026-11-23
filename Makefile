@@ -63,7 +63,4 @@ fclean: clean
 
 re: fclean all
 
-val: all
-	valgrind ./$(NAME)
-
-.PHONY: all clean fclean re val
+.PHONY: all clean fclean re
