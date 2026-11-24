@@ -1,6 +1,6 @@
 NAME    = libft.a
 CC      = cc
-CFLAGS  = -Wall -Wextra -Werror -g3
+CFLAGS  = -Wall -Wextra -Werror
 SRCS    = 	ft_isalpha.c \
 			ft_isdigit.c \
 			ft_isalnum.c \
